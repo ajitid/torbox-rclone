@@ -32,8 +32,8 @@ func TestNotifyMountPathsDiscoversVirtualFoldersAndRefreshesExactMatches(t *test
 	var mu sync.Mutex
 	refreshes := map[string]map[string]string{}
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if got := r.Header.Get("X-Emby-Token"); got != token {
-			t.Errorf("X-Emby-Token = %q, want %q", got, token)
+		if got, want := r.Header.Get("Authorization"), `MediaBrowser Token="`+token+`"`; got != want {
+			t.Errorf("Authorization = %q, want %q", got, want)
 		}
 		switch r.URL.Path {
 		case "/Library/VirtualFolders":

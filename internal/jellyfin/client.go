@@ -148,7 +148,7 @@ func (c *Client) apiURL(apiPath string, query url.Values) (string, bool) {
 }
 
 func (c *Client) setAuthHeaders(req *http.Request) {
-	req.Header.Set("X-Emby-Token", c.apiKey)
+	req.Header.Set("Authorization", `MediaBrowser Token="`+c.apiKey+`"`)
 }
 
 func (c *Client) printf(format string, args ...any) {
